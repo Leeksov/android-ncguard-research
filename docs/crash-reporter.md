@@ -32,7 +32,7 @@ Date: 2026-10-05 · Scope: recon level · IDA: `wu8t` (libnccr.so), `ilj8` (clas
 
 ## 2. classes.dex — 3KB bootstrap stub (com.ncsoft.ncgp)
 
-SHA256: `e9812f02f1017229768086ff3dc2c7cb64bc9343402028eb11b4376790db8819` — 4 classes, 18 methods (15 concrete + 3 natives), full decompile saved to `analysis/dexstub_decomp/decompiled.c`.
+SHA256: `e9812f02f1017229768086ff3dc2c7cb64bc9343402028eb11b4376790db8819` — 4 classes, 18 methods (15 concrete + 3 natives), full decompile in `jadx_out/sources/com/ncsoft/ncgp/`.
 
 ### Native methods (implemented in libncgp.so, out of scope here)
 - `static native Object Init(Object[] args);` — proto `([Ljava/lang/Object;)Ljava/lang/Object;` (dex name `NCGP.Init@LL`)

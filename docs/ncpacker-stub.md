@@ -24,6 +24,8 @@ real game binary after libncgp has decrypted/mapped it.
    `dlsym`s it from that handle and calls it with the original 3 args.
 
 The stub contains **no crypto and no payload filename** — decryption lives in libncgp.so.
+A symbol sweep confirms it also has no self-protection of its own (no CRC/checksum,
+mprotect, or ptrace references anywhere in its functions).
 
 ## Janus string obfuscation (used throughout NCSoft Android code)
 
@@ -71,8 +73,6 @@ def janus(data: bytes) -> str:
 - `StringWrapper`, `ROTString`, `JanusString` — the obfuscation helper trio.
 - No `.init_array` work beyond standard C++ ctors; stub does nothing before `ANativeActivity_onCreate`
   is invoked by NativeActivity.
-- No self-protection: symbol sweep shows no CRC/checksum, no `mprotect`, no `ptrace`
-  references anywhere in stub functions.
 
 ## Implications for unpacking
 

@@ -61,7 +61,7 @@ zygote / system_server
    `NCGP.Init(Object[])`; the returned object replaces the framework default.
 4. **`NCGPApplication.attachBaseContext`** → `NCGP.Init({this, context})`;
    `onCreate` is gated on `NCGP.Load()` returning true.
-5. **Loader phase** (inside libncgp, details in `analysis/libncgp_loader.md` when finalized):
+5. **Loader phase** (inside libncgp, details in [ncpacker-loader.md](ncpacker-loader.md)):
    decrypt `assets/ncgp/*.dat`, install the real DEX via `NCGPDexLoader`, decrypt +
    map `libUnreal_.so` and `libncgm_.so`, register them so later `dlopen` resolves.
 6. **Game launch** — the now-active real `GameActivity`/NativeActivity requests
@@ -82,6 +82,6 @@ zygote / system_server
 ## Known unknowns
 
 - Exact on-disk/container format of the encrypted payloads and key provenance — owned by
-  the libncgp.so deep-dive (`analysis/libncgp_loader.md`, in progress).
+  the libncgp.so deep-dive ([ncpacker-loader.md](ncpacker-loader.md)).
 - Server-side policy semantics (what sanctions `/tsunami.gpa/policies` can trigger).
 - Whether additional RASP lives in the packed real DEX (Java layer) — pending dex unpack.

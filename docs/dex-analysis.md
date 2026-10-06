@@ -2,7 +2,7 @@
 
 29 dex files (`dex\n039`) dumped from the running AION 2 (com.ncsoft.aion2) process memory.
 Methodology: sha256 (`shasum -a 256`), class-def histograms via a custom minimal dex parser
-(`analysis/triage_hist2.py`, output in `analysis/hist/dex_N.txt` — androguard 4.1.4 chokes on
+(`../scripts/triage_hist2.py`, output in `analysis/hist/dex_N.txt` — androguard 4.1.4 chokes on
 the `HIDDENAPI_CLASS_DATA_ITEM` of most of these dumps), jadx 1.5.5 decompilation into
 `jadx_dex/dex_N/` for dex_0, 1, 2, 3, 4, 5, 7, 23.
 

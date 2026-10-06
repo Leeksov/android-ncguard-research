@@ -66,7 +66,7 @@ Full map in [ncguard-module.md](ncguard-module.md). Headline addresses:
 
 ## libncgp.so — NCPacker loader (IDA instance cn4o)
 
-Full analysis in [ncpacker-loader.md](ncpacker-loader.md) / `analysis/libncgp_loader.md`.
+Full analysis in [ncpacker-loader.md](ncpacker-loader.md).
 
 | Address | Role |
 |---:|---|

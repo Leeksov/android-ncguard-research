@@ -2,7 +2,7 @@
 
 Binary: `unpacked/libncgm.full.so` — 10,355,080 bytes, ARM64 ELF (AARCH64, LE, stripped, SONAME `libncgm.so`)
 SHA-256 `f8e5f93592303a2af854c4d83091f037a65f52d35ba0886e415d87d1d3f42ee3`, MD5 `59024331e8a56956896b685aff19ff75`
-Context: com.ncsoft.aion2 v1.0.51 (UE4). The packed `libncgm_.so` (4.0 MB ciphertext in `assets/ncgp/ncgn.dat`) is decrypted + decompressed in memory by libncgp; this image is the reconstructed ground truth (live PH1 r-x dump spliced over the disk ELF — see `analysis/ncgm_rebuild.md`).
+Context: com.ncsoft.aion2 v1.0.51 (UE4). The packed `libncgm_.so` (4.0 MB ciphertext in `assets/ncgp/ncgn.dat`) is decrypted + decompressed in memory by libncgp; this image is the reconstructed ground truth (live PH1 r-x dump spliced over the disk ELF — see [ncgm-rebuild.md](ncgm-rebuild.md)).
 All addresses below are file offsets == PH1 vaddrs (identity mapping). IDA instance used for verification: `libncgm.full.so` (26,058 functions; code 0x345860–0x84598C).
 
 Supersedes/consolidates the earlier outer/inner-layer working reports (since removed;
@@ -133,7 +133,7 @@ exist in the native string pool (verified: zero hits for frida/xposed/substrate/
   flag byte `unk_8F07A8+72`); **GetStringData(0x2000002)** = emulator-type string (0x370B70→0x37F804) — the value
   UE4 fetches via `GameActivity.AndroidThunkJava_GetEmulatorType()` → `INCGuard.requestString(65538)`.
 - Java-side companion detectors (mop/internal/EmulatorDetector dex_1, corp.ncsoft.tempest.EmulatorDetector dex_2)
-  are catalogued in `analysis/dex_triage.md` — not duplicated here.
+  are catalogued in [dex-analysis.md](dex-analysis.md) — not duplicated here.
 
 ### 3.6 Network / env misc
 - `vpn_state` (0x1F3450 → report builder 0x36D3F8); `cert_info` (0x1F2EF0) + `pinning_list` (0x1F34D0 → 0x401860 /
@@ -208,7 +208,7 @@ alternate config; unresolved.) Lifecycle codes 1–6 (create/destroy/start/stop/
 - **Native NmJavaPolicyItem** (SetJavaPolicyItem → 0x3A2B74 + 0x3A1C88): converts the Java policy item + MacroSpec +
   pattern_condition into native entries; native code pokes the Java objects' fields via cached `jfieldID`s. Java-side
   macro runtime (`m0`, 4 worker threads, `*_max` budgets, `repeat_interval`/`delay`, `enable_condition` device-string
-  match) is documented in [ncguard-java.md](ncguard-java.md) and `analysis/ncguard_java.md`.
+  match) is documented in [ncguard-java.md](ncguard-java.md).
 - Server push: `POLICY_ONLINE` (0x1F2BF0 @ 0x412790) gates online policy updates.
 
 ### 5.4 Sanction / response actions
@@ -294,7 +294,7 @@ backend family.
 
 - **PH4 key schedule** lives in libncgp.so — needs the live libncgp dump (out of scope; see `docs/ncpacker-loader.md`).
 - **2 "missing" natives** vs the Java-side count of 22 (`NmClientLite`?) — needs the NCGP runtime dex (absent from
-  the memory dump; `analysis/dex_triage.md`).
+  the memory dump; [dex-analysis.md](dex-analysis.md)).
 - inotify **watch targets** are policy-driven (registered via 0x3D0AB0 from a policy list); exact default path list
   not recovered (would require the decrypted policy blob).
 - Pattern-table contents (frida/xposed/substrate literals) ship encrypted in `ncgw.dat`/`ncgu.dat` or server push —

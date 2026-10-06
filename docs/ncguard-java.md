@@ -10,7 +10,7 @@ Sources of truth:
 - `dex_1/sources/com/ncsoft/android/mop/internal/EmulatorDetector.java` — MOP emulator detector.
 - `dex_2/sources/corp/ncsoft/tempest/EmulatorDetector.java` — plaintext classic detector.
 - `apk/base_apk/AndroidManifest.xml` — application class identity.
-- Prior triage: `analysis/dex_triage.md`.
+- Prior triage: [dex-analysis.md](dex-analysis.md).
 
 Caveat that applies to everything below: **every meaningful string in `com.ncsoft.ncgm`
 and in the NCGuard-relevant parts of dex_23 is routed through

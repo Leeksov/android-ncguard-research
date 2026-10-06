@@ -75,18 +75,20 @@ docs/
   janus-obfuscation.md                string obfuscation algorithm + decoder
   ncpacker-loader.md                  libncgp.so: custom cipher, hooks, flattening
   ncguard-module.md                   libncgm: the real NCGuard (detections, suicide)
+  ncguard-java.md                     com/ncsoft/ncgm Java side, macro policy engine
   gpa-client.md                       libncgpa.so telemetry/policy client
   dex-analysis.md                     dumped dex triage + Java-side protections
   crash-reporter.md                   libnccr.so + dex stub
+  ncgm-rebuild.md / unreal-rebuild.md live-memory ELF reconstruction methodology
   function-map.md                     address tables across all binaries
-analysis/                           working agent reports + decompiled output
+analysis/                           generated data only (string pools, xrefs, dex histograms)
 scripts/
   janus_decode.py                     Janus decoder CLI
   elf_sections.py                     ELF section/entropy dumper
+  triage_hist2.py                     minimal dex class histogram parser
   ncgp_*.c/py                         native harness, Unicorn emu, KPA sweep, string tools
   ncgm_*.py                           libncgm string-pool decryptors + xref DB
   rebuild_ncgm.py / rebuild_unreal.py live-memory ELF reconstruction
-  memdump.c                           process_vm_readv remote dumper (static, no ptrace)
   frida_dump_ncgp_keys.js             runtime key-dumper (for reference devices)
 jadx_out/                           decompiled stub dex (4 classes)
 jadx_dex/                           decompiled real app dexes (dex_0/1/2/23)
@@ -130,7 +132,7 @@ unpacked/
 Extraction notes: `app_ncgl_<rand>/libUnreal.so` stays on disk (pulled directly);
 `libncgm.so` is unlinked right after load (anti-dump) — caught with an on-device race
 script; the **inner** CBC layer of both modules only decrypts in memory, so the final
-images were captured with `scripts/memdump.c` (a static `process_vm_readv` helper — no
+images were captured with an on-device `process_vm_readv` helper (no
 ptrace, invisible to anti-debug) polling for new anonymous r-x mappings in the 1–2 s
 window before the NCGuard suicide fires; dex images were found via `Memory.scan` for
 `dex\n` and written from the frida agent. The packer also leaves `app_ncgm_pattern/`,
