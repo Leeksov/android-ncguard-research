@@ -1,0 +1,27 @@
+# Large binaries & runtime captures (not tracked; see unpacked/README or docs)
+apk/
+unpacked/
+jadx_dex/
+jadx_out/
+
+# IDA databases
+*.i64
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS
+.DS_Store
+
+# scratch logs
+fullpass*.log
+
+# NDK runtime used by emulation scripts (redistributable from the Android NDK)
+scripts/rootfs/

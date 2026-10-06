@@ -1,0 +1,65 @@
+{
+ "finding": "libncgm installs NO libc/ART function hooks. Verified: libc mprotect has xrefs only from CRYPTO_secure_malloc_init (OpenSSL); no GOT-write/inline-patch installer exists; dlsym (PLT 0x846FE0) is used only by module-enumeration helpers 0x83B88C/0x83B98C/0x844D0C for scanning. All 'hooking' logic is DETECTION (watcher.hooking 0x3E1644).",
+ "init_installs": [
+  {
+   "what": "signal handlers",
+   "addr": "0x435B1C",
+   "detail": "rt_sigaction for SIGILL/SIGTRAP/SIGABRT/SIGBUS/SIGSEGV/SIGCHLD -> 0x435C34 -> 0x43531C (Java Process.myPid+killProcess)"
+  },
+  {
+   "what": "inotify file watches",
+   "addr": "0x3DFBE8/0x3E0398",
+   "detail": "inotify_init 0x3DFE2C, add_watch via 0x3E0398; registration sweep 0x3D0AB0"
+  },
+  {
+   "what": "worker threads (30+ pthread_create sites)",
+   "addr": "0x845C70 (PLT)",
+   "detail": "thread factory 0x376264; watchers incl. 'Watchdog' (0x420514), 'Okio Watchdog' decoy (0x81E168, prctl 0x81E408)"
+  },
+  {
+   "what": "ptrace self-defense",
+   "addr": "0x3F0D14",
+   "detail": "PTRACE_SEIZE/INTERRUPT on target pids; PTRACE_DETACH walker 0x3EFE08"
+  },
+  {
+   "what": "JNI natives (RegisterNatives)",
+   "addr": "0x39ED5C (in JNI_OnLoad 0x39E024)",
+   "detail": "20 methods of com/ncsoft/ncgm/NmClient, table 0x8F1330"
+  },
+  {
+   "what": "loader bridge table",
+   "addr": "0x376A50",
+   "detail": "7 fn ptrs at 0x8F03D8..0x8F0408 returned via *reserved when magic==0xC500C00E"
+  }
+ ],
+ "detectors_of_hooks": [
+  {
+   "name": "watcher.hooking",
+   "addr": "0x3E1644",
+   "target": "module code regions vs snapshot (sub_83A8D4)"
+  },
+  {
+   "name": "maps scanner",
+   "addr": "0x843AAC",
+   "target": "maps entries vs pattern.maps"
+  },
+  {
+   "name": "module scanner",
+   "addr": "0x83DEF4",
+   "target": "dl_iterate_phdr module list diff"
+  }
+ ],
+ "plt_refs": {
+  "pthread_create_plt": "0x845C70",
+  "syscall_plt": "0x8463F0",
+  "__system_property_get_plt": "0x846000",
+  "dl_iterate_phdr_plt": "0x846850",
+  "dladdr_plt": "0x8469C0",
+  "dlsym_plt": "0x846FE0",
+  "inotify_init_plt": "0x846720",
+  "inotify_add_watch_plt": "0x846740",
+  "kill_plt": "0x846290",
+  "prctl_plt": "0x846FB0",
+  "mprotect_plt": "0x855280 (OpenSSL only)"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "native_strings_GetStringData_0x370B70": {
+  "0x2000001": "policy JSON pair fetch (0x1F4D80/0x1F4880 keys) via 0x371184/0x8425EC",
+  "0x2000002": "emulator type string -> 0x37F804 (consumed by UE4 GetEmulatorType)",
+  "0x2000003": "native policy string -> report (used by y0.k.b() policy JSON)"
+ },
+ "native_longs_GetLongData_0x3712D4": {
+  "0x3000001": "is_emulator: 1=real device, 2=emulator (0x37EB30 flag unk_8F07A8+72)",
+  "0x3000002": "companion status long (0x37EE74)"
+ },
+ "device_data_GetDeviceData_0x4000001_5": "Java-implemented in NmClient (NOT native): 0x4000001 config JSON element 0; 0x4000002 full report JSON; 0x4000003 policy JSON; 0x4000004 exception report buffer; 0x4000005 crash report buffer",
+ "events_NotifyEvent": "0x1000001 force-report, 0x1000002 data-change, 0x1000008 watch-list drained; lifecycle codes 1-6 (create/destroy/start/stop/resume/pause) -> 0x3733B8"
+}

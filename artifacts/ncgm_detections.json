@@ -1,0 +1,207 @@
+{
+ "module": {
+  "file": "unpacked/libncgm.full.so",
+  "sha256": "f8e5f93592303a2af854c4d83091f037a65f52d35ba0886e415d87d1d3f42ee3",
+  "build": "2026.09.02.7d5b59af",
+  "soname": "libncgm.so"
+ },
+ "anti_debug": [
+  {
+   "name": "TracerPid/PPid parse",
+   "addr": "0x34E808",
+   "mechanism": "/proc/%d/status opened via direct openat, fgets+sscanf on 'TracerPid:'/'PPid:' needles; fd cached",
+   "strings": [
+    "0x1F5130 /proc/%d/status",
+    "0x1F2560 TracerPid:",
+    "0x1F3BB0 PPid:"
+   ]
+  },
+  {
+   "name": "self /proc keep-open",
+   "addr": "0x3ECBCC",
+   "mechanism": "opens /proc/self/cmdline, /proc/self/status, /proc/self/task (O_DIRECTORY) once and keeps fds (+384/+388/+392); SDK>23 gate"
+  },
+  {
+   "name": "Java debugger flags",
+   "addr": "0x355CDC",
+   "mechanism": "reflection bridge: android/os/Debug.isDebuggerConnected, Build.IS_DEBUGGABLE, ApplicationInfo.FLAG_DEBUGGABLE",
+   "strings": [
+    "0x1F5BE0",
+    "0x1F5C80",
+    "0x1F5F20",
+    "0x1F2880",
+    "0x1F2EE0"
+   ]
+  },
+  {
+   "name": "watcher.debugger",
+   "addr": "policy-hub:0x425CC0/0x426864",
+   "mechanism": "periodic watcher (policy key 0x1F61A0)"
+  },
+  {
+   "name": "ptrace anti-attach / seize",
+   "addr": "0x3F0D14",
+   "mechanism": "raw-syscall ptrace(PTRACE_SEIZE)+PTRACE_INTERRUPT on target pids; detach-all walker 0x3EFE08"
+  },
+  {
+   "name": "signal tripwire",
+   "addr": "0x435B1C",
+   "mechanism": "raw rt_sigaction handlers for SIGILL,SIGTRAP,SIGABRT,SIGBUS,SIGSEGV,SIGCHLD -> 0x435C34 -> 0x43531C (Java Process.killProcess)"
+  }
+ ],
+ "anti_frida_hook_injection": [
+  {
+   "name": "maps pattern scan",
+   "addr": "0x843AAC",
+   "mechanism": "/proc/%d/maps opened once (fd held), scanf fmt 0x26261B, region names matched vs policy pattern table (pattern.maps)"
+  },
+  {
+   "name": "pattern compiler+whitelist",
+   "addr": "0x42B3F8",
+   "mechanism": "compiles pattern.maps / pattern.loadedmodule / pattern.inputdevice / pattern.iconhash lists incl. 'whitelist' entries"
+  },
+  {
+   "name": "thread-name scan",
+   "addr": "0x34F31C",
+   "mechanism": "/proc/%d/comm + /proc/%d/task/*/comm for injector thread names"
+  },
+  {
+   "name": "loaded-module scan",
+   "addr": "0x83BFB8",
+   "mechanism": "dl_iterate_phdr-based enumeration (sub_43674C), module-of-address resolution, pattern.loadedmodule match; libhoudini.so entry"
+  },
+  {
+   "name": "hook detection (watcher.hooking)",
+   "addr": "0x3E1644",
+   "mechanism": "read-only: compares module code regions against stored snapshot (sub_83A8D4 diff) to detect inline/GOT hooks; reports via 0x4433AC; DOES NOT install hooks"
+  },
+  {
+   "name": "DexClassLoader audit",
+   "addr": "0x3829EC",
+   "mechanism": "reflection on dalvik/system/DexClassLoader + currentActivityThread"
+  },
+  {
+   "name": "watcher.threadname / watcher.tracer / watcher.hooking",
+   "addr": "policy-hub:0x425CC0/0x426864",
+   "mechanism": "periodic policy watchers"
+  }
+ ],
+ "anti_root": [
+  {
+   "name": "engine.rooting",
+   "addr": "policy-hub",
+   "mechanism": "su/superuser binaries, ro.build.* props via __system_property_get, getProperty; engine.loadedmoduleex (0x1F5840)"
+  },
+  {
+   "name": "watcher.rootshell",
+   "addr": "policy-hub",
+   "mechanism": "periodic root-shell watcher"
+  },
+  {
+   "name": "SELinux context",
+   "addr": "sub_34DBA4 builders",
+   "mechanism": "/proc/%d/attr/current read"
+  }
+ ],
+ "integrity": [
+  {
+   "name": "signature chain",
+   "addr": "0x355CDC-0x35BBB0 family",
+   "mechanism": "PackageInfo.signatures/signingInfo, Signature.toByteArray, getSigningCertificateHistory, GET_SIGNATURES/GET_SIGNING_CERTIFICATES, hasMultipleSigners"
+  },
+  {
+   "name": "watcher.integrity",
+   "addr": "policy-hub",
+   "mechanism": ".ncgpver (0x1F4880) vs ncgp-version policy agreement with loader"
+  },
+  {
+   "name": "watcher.tamperlocator",
+   "addr": "policy-hub",
+   "mechanism": "tamper locator scan"
+  },
+  {
+   "name": "scanner.iconhash",
+   "addr": "policy-hub (0x43A3A4)",
+   "mechanism": "APK icon hash vs policy"
+  },
+  {
+   "name": "scanner.zipentry",
+   "addr": "policy-hub",
+   "mechanism": "APK entry CRC/name audit (res/raw/, .dex)"
+  },
+  {
+   "name": "scanner.textfile",
+   "addr": "policy-hub",
+   "mechanism": "config/text tamper scan"
+  },
+  {
+   "name": "watcher.scanmemory",
+   "addr": "policy-hub",
+   "mechanism": "runtime memory tamper scan"
+  },
+  {
+   "name": "inotify file watch",
+   "addr": "0x3DFBE8/0x3E0398 (init 0x3DFE2C)",
+   "mechanism": "inotify_init + inotify_add_watch on tracked files/dirs; consumer 0x3D0AB0; global at dword_8F32A0/qword_8F3408"
+  }
+ ],
+ "emulator_virtualization": [
+  {
+   "name": "watcher.virtualenv",
+   "addr": "policy-hub",
+   "mechanism": "QEMU/cloud-phone/virtual-box heuristics"
+  },
+  {
+   "name": "houdini marker",
+   "addr": "0x83BFB8 pattern",
+   "mechanism": "libhoudini.so presence (x86-on-ARM translation); observed emulator kill on test rig"
+  },
+  {
+   "name": "device scanners",
+   "addr": "policy-hub (0x43A3A4)",
+   "mechanism": "scanner.sensor/inputdevice/usbdevice/systemfeature/macaddress + Build.SUPPORTED_ABIS + Display metrics"
+  },
+  {
+   "name": "is_emulator long",
+   "addr": "0x3712D4 -> 0x37EB30",
+   "mechanism": "GetLongData(0x3000001): flag byte unk_8F07A8+72 -> 1 (real) / 2 (emulator)"
+  },
+  {
+   "name": "emulator type string",
+   "addr": "0x370B70 (0x2000002) -> 0x37F804",
+   "mechanism": "GetStringData(0x2000002): emulator type string consumed by UE4 via requestString(65538)"
+  }
+ ],
+ "misc": [
+  {
+   "name": "watcher.adbmacro",
+   "addr": "policy-hub",
+   "mechanism": "ADB-macro tool detection (0x1F5960)"
+  },
+  {
+   "name": "adb_enabled prop",
+   "addr": "0x3AD6A0",
+   "mechanism": "__system_property_get('adb_enabled') family (0x1F4270)"
+  },
+  {
+   "name": "vpn_state",
+   "addr": "0x36D3F8",
+   "mechanism": "VPN state into report (0x1F3450)"
+  },
+  {
+   "name": "cert pinning",
+   "addr": "0x401860 / 0x4155A0",
+   "mechanism": "pinning_list (0x1F34D0) + cert_info (0x1F2EF0); static OpenSSL 3.x linked"
+  },
+  {
+   "name": "time integrity",
+   "addr": "report engine unk_8EFE60",
+   "mechanism": "NTP pool time.google.com/time.aws.com/time.android.com/time.cloudflare.com + log-date-server vs local clock"
+  },
+  {
+   "name": "no hardware attestation",
+   "addr": null,
+   "mechanism": "no SafetyNet/PlayIntegrity/KeyStore attestation strings anywhere in the pool (verified)"
+  }
+ ]
+}

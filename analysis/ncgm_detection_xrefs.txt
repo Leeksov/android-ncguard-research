@@ -1,0 +1,252 @@
+0x1f2560 'TracerPid:'
+    sub_3ECBCC (x1)
+0x1f2590 'watcher.tracer'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f26d0 'watcher.hooking'
+    sub_3E1644 (x1)
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f30a0 'engine.rooting'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f31e0 'Watchdog'
+    sub_420514 (x1)
+0x1f31f0 'killProcess'
+    sub_43531C (x1)
+0x1f3300 'pattern.maps'
+    sub_42B3F8 (x1)
+0x1f48d0 'suicide'
+    sub_425160 (x1)
+0x1f48e0 'whitelist'
+    sub_42B3F8 (x1)
+0x1f4920 '/proc/%d/maps'
+    sub_843AAC (x1)
+0x1f4bf0 '/proc/%d/comm'
+    sub_34F31C (x1)
+0x1f4e30 '/proc/%d/task'
+    sub_34D91C (x1)
+    sub_3CFBC8 (x1)
+0x1f5020 'libhoudini.so'
+    sub_83BFB8 (x1)
+0x1f50d0 '/proc/%d'
+    sub_34DBA4 (x1)
+0x1f50e0 '/proc/%d/stat'
+    sub_34DBA4 (x1)
+0x1f50f0 '/proc/%d/task/%d/stat'
+    sub_34DBA4 (x1)
+0x1f5110 '/proc/%d/attr/current'
+    sub_34DBA4 (x1)
+0x1f5130 '/proc/%d/status'
+    sub_34E808 (x1)
+0x1f5170 '/proc/%d/status'
+    sub_34E808 (x1)
+0x1f5180 '/proc/%d/cmdline'
+    sub_34DBA4 (x1)
+    sub_34EDD8 (x1)
+0x1f5400 '/proc/self/cmdline'
+    sub_3ECBCC (x1)
+0x1f5420 'watcher.threadname'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f5460 'scanner.inputdevice'
+    sub_43A3A4 (x1)
+0x1f54e0 'Self-Destruction System ON'
+    sub_40AF20 (x1)
+0x1f5720 'watcher.virtualenv'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f5840 'engine.loadedmoduleex'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f58e0 'scanner.loadedmodule'
+    sub_43A3A4 (x1)
+0x1f5980 'watcher.tamperlocator'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f59c0 'scanner.zipentry'
+    sub_43A3A4 (x1)
+0x1f5b60 'dalvik/system/DexClassLoader'
+    sub_3829EC (x1)
+0x1f5b80 'watcher.scanmemory'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f5ba0 'scanner.textfile'
+    sub_43A3A4 (x1)
+0x1f5be0 'Debug.isDebuggerConnected'
+    sub_355CDC (x1)
+0x1f5de0 'scanner.iconhash'
+    sub_43A3A4 (x1)
+0x1f5e80 'scanner.loadedmoduleex'
+    sub_43A3A4 (x1)
+0x1f5f80 'watcher.rootshell'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f5fa0 'watcher.loadedmodule'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f61a0 'watcher.debugger'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f6240 'scanner.systemfeature'
+    sub_43A3A4 (x1)
+0x1f6440 'scanner.usbdevice'
+    sub_43A3A4 (x1)
+0x1f64a0 '/proc/self/status'
+    sub_3ECBCC (x1)
+0x1f64c0 'watcher.integrity'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f64e0 'pattern.loadedmodule'
+    sub_42B3F8 (x1)
+0x1f66e0 'pattern.inputdevice'
+    sub_42B3F8 (x1)
+0x1f6720 'pattern.iconhash'
+    sub_42B3F8 (x1)
+0x1f2bb0 'toastMessage'
+    sub_39E2C8 (x1)
+0x1f2be0 'smaps'
+    sub_3CFBC8 (x1)
+0x1f2bf0 'POLICY_ONLINE'
+    sub_412790 (x1)
+0x1f2cc0 'Okio Watchdog'
+    sub_81E168 (x1)
+0x1f2e90 '/maps'
+    sub_83F74C (x1)
+0x1f2f10 'instant_suicide'
+    sub_425160 (x1)
+0x1f3060 '/proc/'
+    sub_3ED7E0 (x1)
+    sub_83F74C (x1)
+0x1f3070 '/status'
+    sub_3ED7E0 (x1)
+0x1f3640 'maps'
+    sub_3CFBC8 (x1)
+0x1f3a00 'detect_action'
+    sub_424584 (x1)
+    sub_43D5EC (x1)
+0x1f3ac0 'NCGM_START'
+    sub_36F814 (x1)
+0x1f3ae0 'NCGM_FEEDBACK'
+    sub_36D3F8 (x1)
+    sub_405DA8 (x1)
+0x1f3d50 '"modules"'
+    sub_41B69C (x1)
+0x1f3fe0 'bypass-suicide'
+    sub_40AF20 (x1)
+0x1f3ff0 'bypass-sds'
+    sub_40AF20 (x1)
+0x1f4010 'enable_report'
+    sub_38FFE0 (x1)
+    sub_42764C (x1)
+0x1f4590 'report_data'
+    sub_43B300 (x1)
+0x1f4b40 'watchdog.wat'
+    sub_425CC0 (x1)
+    sub_426864 (x1)
+0x1f4cb0 'watchdog.done'
+    sub_421D78 (x1)
+0x1f4b90 'ncgp_data'
+    sub_43B300 (x1)
+0x1f4770 'child_fail'
+    sub_3E5880 (x1)
+0x1f3510 'feedback_data'
+    sub_43B300 (x1)
+0x1f5f00 'feedback_report_interval_mins'
+    sub_42764C (x1)
+0x1f55c0 'waiting_report_done_ms'
+    sub_42764C (x1)
+0x1f2da0 'counterattack'
+    sub_40AF20 (x1)
+0x1f25b0 'firehose'
+    sub_42DD80 (x1)
+0x1f42a0 'Taiwan Number 1'
+    sub_43664C (x1)
+0x1f2c40 'time.google.com'
+    sub_43828C (x1)
+0x1f5200 'received-login-token-count'
+    sub_385CF4 (x1)
+0x1f5c40 'currentActivityThread'
+    sub_3752AC (x1)
+0x1f5d80 'uncaught-exception'
+    sub_43B300 (x1)
+0x1f2880 'IS_DEBUGGABLE'
+    sub_354100 (x1)
+0x1f28b0 'MultipleSigners'
+    sub_35BBB0 (x1)
+0x1f2dd0 'PROCESS_NAME'
+    sub_43E8FC (x1)
+0x1f2ed0 'GET_SIGNATURES'
+    sub_35870C (x1)
+0x1f2ee0 'FLAG_DEBUGGABLE'
+    sub_35BBB0 (x1)
+0x1f3cd0 'SigningInfo'
+    sub_35870C (x1)
+0x1f52a0 'Signature[] length'
+    sub_35B280 (x1)
+0x1f57e0 'Signature[] element'
+    sub_35B280 (x1)
+0x1f5940 'PackageInfo.signingInfo'
+    sub_35B55C (x1)
+0x1f5b40 'Signature.toByteArray'
+    sub_35AE80 (x1)
+0x1f5d00 '()Ljava/lang/ClassLoader;'
+    sub_371438 (x1)
+    sub_3822B4 (x1)
+    sub_43443C (x1)
+    sub_435E98 (x1)
+0x1f5da0 'getSigningCertificateHistory'
+    sub_35870C (x1)
+0x1f5f20 'Build.IS_DEBUGGABLE'
+    sub_355CDC (x1)
+0x1f60e0 'GET_SIGNING_CERTIFICATES'
+    sub_35870C (x1)
+0x1f6040 'PackageInfo.signatures'
+    sub_35B9F8 (x1)
+0x1f62a0 'Signature byte[]'
+    sub_35AE80 (x1)
+0x1f5320 'com.ncsoft.ncgp.NCGP'
+    sub_371438 (x1)
+    sub_43443C (x1)
+    sub_435E98 (x1)
+0x1f4880 '.ncgpver'
+    sub_370B70 (x1)
+0x1f3b30 'ncgp-version'
+    sub_43B300 (x1)
+0x1f6160 'com/ncsoft/ncgm/NmClientLite'
+    sub_375B78 (x1)
+0x1f4710 'changedStatus'
+    sub_39E2C8 (x1)
+0x1f24e0 '/proc/self'
+    sub_34F66C (x1)
+0x1f2800 '/proc/self/task'
+    sub_3EB90C (x1)
+    sub_3ECBCC (x1)
+    sub_3EF9E4 (x1)
+0x1f26b0 'APP_START'
+    sub_36F814 (x1)
+0x1f25d0 'ReportedUser'
+    sub_45D0F0 (x1)
+0x1f25c0 'Login'
+    sub_45C944 (x1)
+0x1f5b00 '%Y-%m-%d %H:%M:%S'
+    sub_34F83C (x1)
+0x1f5440 'std_exception_report_env'
+    sub_42764C (x1)
+0x1f5f60 'ParsePolicy Policies fail'
+    sub_414788 (x1)
+0x1f58a0 'ParsePolicy Bowmore fail'
+    sub_4117A4 (x1)
+0x1f31d0 'special_feature'
+    sub_401474 (x1)
+    sub_410E6C (x1)
+0x1f2fd0 'density'
+    sub_35FBB8 (x1)
+0x1f3ef0 '?'
+    sub_45C944 (x1)
+0x1f4140 'domain'
+    sub_401A6C (x1)
+0x1f44f0 'res/raw/'
+    sub_39BF18 (x1)
+0x1f47b0 '/app_ncgf_'
+    sub_430A50 (x1)
