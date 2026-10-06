@@ -1,5 +1,0 @@
----
-triple:          'arm64-apple-darwin'
-binary-path:     ncgp_kp_sweep_dbg
-relocations:     []
-...

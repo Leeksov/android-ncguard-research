@@ -5,8 +5,11 @@ SHA-256 `f8e5f93592303a2af854c4d83091f037a65f52d35ba0886e415d87d1d3f42ee3`, MD5 
 Context: com.ncsoft.aion2 v1.0.51 (UE4). The packed `libncgm_.so` (4.0 MB ciphertext in `assets/ncgp/ncgn.dat`) is decrypted + decompressed in memory by libncgp; this image is the reconstructed ground truth (live PH1 r-x dump spliced over the disk ELF — see `analysis/ncgm_rebuild.md`).
 All addresses below are file offsets == PH1 vaddrs (identity mapping). IDA instance used for verification: `libncgm.full.so` (26,058 functions; code 0x345860–0x84598C).
 
-Supersedes/consolidates: `analysis/libncgm_deep_outer.md` (outer layer), `analysis/libncgm_deep.md` (inner layer),
-`docs/ncguard-module.md` (duplicate of the latter). This report re-verifies every load-bearing claim against the live IDA database and adds: the no-hooks proof, the inotify file-watch subsystem, native ID dispatch tables, detect_action parser walk, and the iOS cross-reference.
+Supersedes/consolidates the earlier outer/inner-layer working reports (since removed;
+intermediate decompiler dumps `libncgm{,_full}_dec.c` are recreatable from the IDA
+database on demand). This report re-verifies every load-bearing claim against the live
+IDA database and adds: the no-hooks proof, the inotify file-watch subsystem, native ID
+dispatch tables, detect_action parser walk, and the iOS cross-reference.
 
 Artifacts produced here: `artifacts/ncgm_strings.txt` (641 clean plaintext strings), `artifacts/ncgm_detections.json`,
 `artifacts/ncgm_hooks.json`, `artifacts/ncgm_policy_ids.json`. Full 6,071-record decrypt attempt (incl. failed records)
@@ -205,7 +208,7 @@ alternate config; unresolved.) Lifecycle codes 1–6 (create/destroy/start/stop/
 - **Native NmJavaPolicyItem** (SetJavaPolicyItem → 0x3A2B74 + 0x3A1C88): converts the Java policy item + MacroSpec +
   pattern_condition into native entries; native code pokes the Java objects' fields via cached `jfieldID`s. Java-side
   macro runtime (`m0`, 4 worker threads, `*_max` budgets, `repeat_interval`/`delay`, `enable_condition` device-string
-  match) is documented in `analysis/libncgm_deep_outer.md` §4.
+  match) is documented in [ncguard-java.md](ncguard-java.md) and `analysis/ncguard_java.md`.
 - Server push: `POLICY_ONLINE` (0x1F2BF0 @ 0x412790) gates online policy updates.
 
 ### 5.4 Sanction / response actions
